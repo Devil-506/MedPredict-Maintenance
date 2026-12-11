@@ -1,4 +1,6 @@
 import streamlit as st
+from portfolio_ui import intro,evidence_panel
+from validation import evaluate as extended_evaluate
 import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor,IsolationForest
@@ -8,6 +10,7 @@ st.set_page_config(page_title="MedPredict Maintenance",page_icon="🛠️",layou
 st.title("MedPredict Maintenance")
 st.caption("INDUSTRY 4.0 / EQUIPMENT RELIABILITY")
 st.warning("Artificial degradation curves, not validated maintenance forecasts. RUL is in simulation steps.")
+intro("Equipment reliability analytics","Generate equipment fleet → train and test → inspect held-out predictions")
 seed=st.sidebar.number_input("Fleet seed",0,10000,5)
 devices=st.sidebar.slider("Fleet size",20,80,40)
 trees=st.sidebar.slider("Random forest trees",20,160,60,20)
@@ -33,9 +36,17 @@ if "evaluation" in st.session_state:
     device=st.selectbox("Inspect held-out device",sorted(int(i) for i in df.device.unique()))
     view=df[df.device==device]
     st.line_chart(view.set_index("time_step")[["actual_RUL","predicted_RUL"]])
+    st.subheader("Prediction diagnostics")
+    diagnostics=view[["time_step","actual_RUL","predicted_RUL"]].copy()
+    diagnostics["residual_steps"]=diagnostics.predicted_RUL-diagnostics.actual_RUL
+    st.scatter_chart(diagnostics,x="actual_RUL",y="predicted_RUL")
+    st.line_chart(diagnostics.set_index("time_step")[["residual_steps"]])
+    st.caption("Residual = prediction minus generated target. Positive values overestimate remaining life.")
     st.subheader("Simulated sensor trends")
     st.line_chart(view.set_index("time_step")[["temperature"]])
     st.line_chart(view.set_index("time_step")[["vibration","current"]])
     st.subheader("Anomaly flags")
     st.dataframe(view[view.anomaly])
     st.download_button("Export held-out predictions",df.to_csv(index=False),"held_out_predictions.csv","text/csv")
+
+evidence_panel(extended_evaluate)
