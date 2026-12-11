@@ -41,3 +41,19 @@ Open the local URL printed by Streamlit (normally http://127.0.0.1:8501). Light/
 Run dashboard checks with `python -m unittest dashboard_checks -v`. CI runs both core and dashboard tests. No hosted deployment or clinical validation is claimed.
 
 [![Tests](https://github.com/Devil-506/MedPredict-Maintenance/actions/workflows/tests.yml/badge.svg)](https://github.com/Devil-506/MedPredict-Maintenance/actions/workflows/tests.yml)
+
+
+## V3 — Reproducible engineering evidence
+
+Evaluate three synthetic fleets, holding out complete, randomly selected devices. Report MAE, RMSE, per-device error, a constant baseline, feature importance and anomaly fractions without conflating those fractions with real failure-detection accuracy.
+
+Run `python validation.py` after installing the core requirements. The Tests workflow also uploads the generated JSON and installed dependency versions as the **engineering-evidence** artifact. Results are computed, not hard-coded; artifacts expire after 30 days.
+
+### Local dashboard container
+
+```bash
+docker build -f Dockerfile.dashboard -t medtech-dashboard .
+docker run --rm -p 127.0.0.1:8501:8501 medtech-dashboard
+```
+
+Open http://127.0.0.1:8501. A manually triggered container smoke-test workflow is included. No public deployment is implied. See [security notes](SECURITY.md).
