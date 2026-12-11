@@ -2,7 +2,7 @@
 
 Synthetic equipment fleet degradation, remaining-useful-life regression and anomaly detection.
 
-**Status:** Educational engineering prototype using synthetic data only. AI-assisted implementation; review before claiming independent authorship. Not clinically validated or suitable for patient care or safety-critical deployment.
+**Status:** Educational engineering prototype with a synthetic interactive demo and a separate public-dataset benchmark. AI-assisted implementation; review before claiming independent authorship. Not clinically validated or suitable for patient care or safety-critical deployment.
 
 ## Quick start
 
@@ -73,3 +73,15 @@ flowchart LR
 ```
 
 Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/MedPredict-Maintenance/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.
+
+
+## V5 — Public dataset benchmark: UCI hydraulic test-rig condition monitoring
+
+Helwig, Pignanelli & Schütze, Condition monitoring of hydraulic systems, UCI, https://doi.org/10.24432/C5CW21 (CC BY 4.0). 2,205 measured cycles from an experimental test rig; seven sensor streams summarized by cycle, chronological train/test with 20-cycle gap. This is pump-condition classification, not RUL estimation or hospital-device validation. The original synthetic RUL demonstration remains separate.
+
+```bash
+python -m pip install -r requirements-public.txt
+python public_benchmark.py
+```
+
+The separate [public benchmark workflow](https://github.com/Devil-506/MedPredict-Maintenance/actions/workflows/public-benchmark.yml) downloads public data as needed and publishes only aggregate metrics and dependency versions. The interactive dashboard still uses synthetic data. No results are asserted until the workflow has actually completed. Raw datasets remain outside version control.
