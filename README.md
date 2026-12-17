@@ -38,6 +38,10 @@ flowchart LR
 
 Simulated fleet → time, vibration, temperature and current → random forest RUL regression. Entire devices held out. Isolation forest trained on early-life observations. MAE compared with constant baseline. Simulation does not establish real maintenance accuracy.
 
+## Compare your run with the published results
+
+Open **Engineering evidence** to inspect the saved measurements. Select **Run extended validation** to calculate a fresh set under the same conditions. The table shows both runs and their signed differences. Select **Export measurements CSV** to save the comparison. Measurements may vary by machine and library version.
+
 ## Reproduce the validation
 
 Evaluate three synthetic fleets, holding out complete, randomly selected devices. Report MAE, RMSE, per-device error, a constant baseline, feature importance and anomaly fractions without conflating those fractions with real failure-detection accuracy.
