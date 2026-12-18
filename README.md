@@ -65,6 +65,20 @@ python public_benchmark.py
 
 The separate [public benchmark workflow](https://github.com/Devil-506/MedPredict-Maintenance/actions/workflows/public-benchmark.yml) downloads public data as needed and publishes only aggregate metrics and dependency versions. The interactive dashboard still uses synthetic data. Raw datasets remain outside version control.
 
+## Sensor contribution and age-only baselines
+
+Three seeded synthetic fleets, 30 training and 10 independent test devices per fleet. The ablation compares sensor-only, age-only and combined random forests against constant and empirical lifetime baselines. Errors are averaged per device before aggregation.
+
+| Model | Mean device MAE (time steps) |
+|---|---:|
+| constant | 25.38 |
+| age_baseline | 13.98 |
+| age_only_rf | 13.63 |
+| sensors_only_rf | 8.26 |
+| all_features_rf | 6.41 |
+
+[Full per-device report](docs/ablation-2026-12-18.json) · [Successful run](https://github.com/Devil-506/MedPredict-Maintenance/actions/runs/50277627187). Reproduce using `python ablation.py`. Simulator results only; no hospital field validation.
+
 ## Scope and development
 
 This educational prototype was developed with AI assistance. It has no clinical validation and should never guide patient care or safety-critical decisions. See the [security notes](SECURITY.md).
